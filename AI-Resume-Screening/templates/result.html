@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Results</title>
+
+    <style>
+        body {font-family:Arial;background:#f3f4f6;margin:0;}
+        .header {background:#111827;color:white;padding:15px;text-align:center;}
+        .container {width:80%;margin:20px auto;}
+
+        .card {
+            background:white;
+            padding:15px;
+            margin-bottom:12px;
+            border-radius:10px;
+            box-shadow:0 5px 15px rgba(0,0,0,0.1);
+            display:flex;
+            justify-content:space-between;
+        }
+
+        .bar {width:150px;height:10px;background:#e5e7eb;border-radius:20px;overflow:hidden;}
+        .fill {height:100%;background:linear-gradient(90deg,#22c55e,#3b82f6);}
+
+        .skills span {
+            background:#dbeafe;
+            padding:3px 8px;
+            margin:2px;
+            border-radius:5px;
+            display:inline-block;
+            font-size:12px;
+        }
+
+        .banner {
+            background:#111827;
+            color:white;
+            padding:12px;
+            margin-bottom:15px;
+            border-radius:10px;
+            text-align:center;
+        }
+
+        .btn {
+            display:block;
+            width:200px;
+            margin:10px auto;
+            padding:10px;
+            background:#22c55e;
+            color:white;
+            text-align:center;
+            text-decoration:none;
+            border-radius:8px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="header">🏆 AI Resume Dashboard</div>
+
+<div class="container">
+
+    <a class="btn" href="/download_pdf">📄 Download PDF Report</a>
+
+    {% if best %}
+    <div class="banner">
+        🥇 Best Candidate: <b>{{ best.name }}</b> ({{ best.score }}%)
+    </div>
+    {% endif %}
+
+    {% for r in results %}
+    <div class="card">
+
+        <div>
+            <b>{{ r.name }}</b>
+
+            <div class="skills">
+                {% for s in r.skills %}
+                    <span>{{ s }}</span>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div>
+            <div class="bar">
+                <div class="fill" style="width: {{ r.score }}%"></div>
+            </div>
+            <b>{{ r.score }}%</b>
+        </div>
+
+    </div>
+    {% endfor %}
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Resume Screening</title>
+
+    <style>
+        body {font-family: Arial;background:#f4f6f9;margin:0;}
+        .header {background:#111827;color:white;padding:18px;text-align:center;}
+        .container {
+            width: 50%; margin:50px auto;
+            background:white;padding:30px;
+            border-radius:15px;
+            box-shadow:0 10px 25px rgba(0,0,0,0.1);
+        }
+        input, textarea {width:100%;margin-top:15px;padding:10px;}
+        button {width:100%;margin-top:20px;padding:12px;background:#2563eb;color:white;border:none;border-radius:10px;}
+    </style>
+</head>
+
+<body>
+
+<div class="header">🧠 AI Resume Screening System</div>
+
+<div class="container">
+
+    <form action="/upload" method="post" enctype="multipart/form-data">
+
+        <input type="file" name="resumes" multiple required>
+
+        <textarea name="job" placeholder="Enter Job Description"></textarea>
+
+        <button type="submit">Analyze Candidates</button>
+
+    </form>
+
+</div>
+
+</body>
+</html>
